@@ -1,0 +1,171 @@
+# Xalkidiki.Melli<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Xalkidiki.Melli</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #fff7d6;
+            color: #5a4300;
+        }
+
+        header {
+            background: #f2c200;
+            padding: 25px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .slogan {
+            text-align: center;
+            font-size: 20px;
+            margin-top: -10px;
+            color: #7a5a00;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 10px #e2d084;
+        }
+
+        .product img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product button {
+            margin-top: 10px;
+            background: #d49d00;
+            border: none;
+            padding: 10px 15px;
+            color: white;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .product button:hover {
+            background: #b68400;
+        }
+
+        #cart {
+            background: #fff;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #e2d084;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #f2c200;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>Xalkidiki.Melli</header>
+<p class="slogan">«Χρυσή γεύση από τη Χαλκιδική – Αγνό μέλι από την καρδιά της φύσης.»</p>
+
+<div class="container">
+
+    <h2>Προϊόντα</h2>
+
+    <div class="product-grid">
+
+        <div class="product">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Honey.jpg">
+            <h3>Μέλι Ανθέων</h3>
+            <p>Τιμή: 12€</p>
+            <button onclick="addToCart('Μέλι Ανθέων', 12)">Προσθήκη στο καλάθι</button>
+        </div>
+
+        <div class="product">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Honey_pine.jpg">
+            <h3>Πευκόμελο Χαλκιδικής</h3>
+            <p>Τιμή: 14€</p>
+            <button onclick="addToCart('Πευκόμελο Χαλκιδικής', 14)">Προσθήκη στο καλάθι</button>
+        </div>
+
+        <div class="product">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Beeswax.jpg">
+            <h3>Κερί Μέλισσας</h3>
+            <p>Τιμή: 6€</p>
+            <button onclick="addToCart('Κερί Μέλισσας', 6)">Προσθήκη στο καλάθι</button>
+        </div>
+
+        <div class="product">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Bee_pollen.jpg">
+            <h3>Γύρη</h3>
+            <p>Τιμή: 10€</p>
+            <button onclick="addToCart('Γύρη', 10)">Προσθήκη στο καλάθι</button>
+        </div>
+
+        <div class="product">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Propolis.jpg">
+            <h3>Πρόπολη</h3>
+            <p>Τιμή: 9€</p>
+            <button onclick="addToCart('Πρόπολη', 9)">Προσθήκη στο καλάθι</button>
+        </div>
+
+    </div>
+
+    <div id="cart">
+        <h2>🛒 Καλάθι</h2>
+        <ul id="cart-items"></ul>
+        <h3 id="total">Σύνολο: 0€</h3>
+    </div>
+
+    <h2>Επικοινωνία</h2>
+    <p>
+        📍 Νέα Τρίγλια, Χαλκιδική <br>
+        📞 Τηλέφωνο: 69X XXX XXXX <br>
+        📧 Email: example@mail.com <br>
+        📱 Instagram: @xalkidiki.melli <br>
+        📘 Facebook: Xalkidiki.Melli
+    </p>
+
+</div>
+
+<footer>
+    © 2024 Xalkidiki.Melli – Αγνό μέλι Χαλκιδικής
+</footer>
+
+<script>
+    let total = 0;
+
+    function addToCart(product, price) {
+        const list = document.getElementById("cart-items");
+        const item = document.createElement("li");
+        item.textContent = product + " - " + price + "€";
+        list.appendChild(item);
+
+        total += price;
+        document.getElementById("total").textContent = "Σύνολο: " + total + "€";
+    }
+</script>
+
+</body>
+</html>
